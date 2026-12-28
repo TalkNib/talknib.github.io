@@ -3,7 +3,7 @@ import current from '../src/release.json' with {type:'json'}
 const {repo}=current
 const headers=process.env.GH_TOKEN ? {Authorization:'Bearer '+process.env.GH_TOKEN} : {}
 async function get(url){
- const r=await fetch(url,{headers})
+ const r=await fetch(url, url.startsWith('https://api.github.com/') ? {headers} : {})
  if(!r.ok) throw Error(url+' '+r.status)
  return r.json()
 }
