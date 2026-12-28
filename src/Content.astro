@@ -1,0 +1,51 @@
+---
+import {asset,packs,version,repo,url,formats,count} from './data'
+import {Download,Search,ChevronDown,ArrowUpRight} from '@lucide/astro'
+const {fa,page}=Astro.props
+const t=(a:string,b:string)=>fa?b:a
+const gh='https://github.com/'+repo
+const fmt=new Intl.NumberFormat(fa?'fa':'en',{maximumFractionDigits:1})
+const labels=['macOS · Apple silicon','Windows · x64','Linux · x86-64']
+const notes=[
+ t('Open the DMG and drag TalkNib to Applications. Use the ZIP if you prefer the app bundle. This build requires an M-series Mac.','فایل DMG را باز کنید و TalkNib را به Applications بکشید. فایل ZIP هم حاوی خود برنامه است. این نسخه برای مک با تراشهٔ سری M است.'),
+ t('Use the EXE for a standard installation or MSI for Windows Installer. Windows support is experimental and has limited hardware testing.','برای نصب عادی EXE و برای Windows Installer فایل MSI را بگیرید. نسخهٔ ویندوز آزمایشی است و روی سخت‌افزار واقعی آزمون محدودی داشته است.'),
+ t('Use DEB for Debian or Ubuntu and RPM for Fedora. X11 supports automatic paste. On Wayland, start from the dashboard and copy the result.','برای دبیان و اوبونتو DEB و برای فدورا RPM را بگیرید. در X11 متن خودکار درج می‌شود. در Wayland از داشبورد شروع کنید و متن را دستی کپی کنید.')
+]
+const setup=[
+ [t('Install the desktop app','برنامه را نصب کنید'),t('Choose the installer for your system. On macOS, move TalkNib to Applications before launching it. On Windows, run the setup EXE or MSI. On Linux, open the DEB or RPM in your package manager.','نصب‌کنندهٔ سیستم‌عامل خود را بگیرید. در مک، پیش از اجرا TalkNib را به Applications منتقل کنید. در ویندوز فایل EXE یا MSI را اجرا کنید. در لینوکس فایل DEB یا RPM را با مدیر بسته باز کنید.'),'download',t('Choose an installer','انتخاب نصب‌کننده')],
+ [t('Choose a model','مدل زبان را بگیرید'),t('Open Models and install English + Persian for mixed speech. For a single language, search for it in the catalog. The first model activates automatically. Wait for Engine ready before speaking.','در بخش Models برای گفتار ترکیبی، English + Persian را نصب کنید. برای تک‌زبانه، نام زبان را جست‌وجو کنید. اولین مدل خودکار فعال می‌شود. صبر کنید تا Engine ready را ببینید.'),'languages',t('Browse models','دیدن مدل‌ها')],
+ [t('Allow microphone access','دسترسی میکروفون را بدهید'),t('Select your microphone in Dashboard. On Mac, enable TalkNib under System Settings → Privacy & Security → Microphone and Accessibility. On Windows, allow desktop microphone access. On Linux, check the selected input in sound settings.','در داشبورد میکروفون را انتخاب کنید. در مک، در بخش Privacy & Security تنظیمات سیستم، دسترسی‌های Microphone و Accessibility را فعال کنید. در ویندوز دسترسی میکروفون برنامه‌های دسکتاپ را بدهید. در لینوکس ورودی صدا را بررسی کنید.')],
+ [t('Dictate a sentence','اولین جمله را بگویید'),t('Click in a text field. Press ⌘ Shift Space on macOS or Ctrl Shift Space on Windows and X11. Speak and press the same keys to finish. On Wayland use the Dashboard controls, then copy and paste the text.','داخل کادر متن کلیک کنید. در مک از ⌘ Shift Space و در ویندوز و X11 از Ctrl Shift Space استفاده کنید. صحبت کنید و همان میان‌بر را دوباره بزنید. در Wayland از داشبورد شروع و توقف را بزنید و نتیجه را کپی کنید.')]
+]
+const privacy=[
+ [t('Where does my voice go?','صدای من کجا پردازش می‌شود؟'),t('TalkNib processes microphone audio in memory with TinyASR on your computer. It does not record audio files or send speech to a transcription service. You can dictate offline once your model is installed.','تاک‌نیب صدای میکروفون را در حافظهٔ کامپیوتر با TinyASR پردازش می‌کند. فایل صوتی ذخیره نمی‌کند و صدا را برای تبدیل به متن به سرور نمی‌فرستد. بعد از نصب مدل می‌توانید آفلاین تایپ کنید.')],
+ [t('When does TalkNib connect to the internet?','چه زمانی اینترنت لازم است؟'),t('The desktop app downloads selected model files from Hugging Face and verifies their checksums. No account is required. TalkNib sends no usage analytics.','برنامه فایل مدل انتخابی شما را از Hugging Face دریافت و صحت آن را بررسی می‌کند. حساب کاربری لازم ندارید و تاک‌نیب آمار استفاده را ارسال نمی‌کند.')],
+ [t('What stays in history?','چه چیزی در تاریخچه می‌ماند؟'),t('Your last result stays in memory. Optional history holds up to 20 results during the current session. Turn it off to clear the list. Quit from the tray to end the session. Logs exclude transcript text.','آخرین نتیجه در حافظه می‌ماند. با فعال کردن تاریخچه حداکثر ۲۰ نتیجه در حافظهٔ همان نشست نگه داشته می‌شود. خاموش کردن تاریخچه فهرست را پاک می‌کند. برای پایان نشست از منوی برنامه Quit را بزنید. متن شما در گزارش‌ها ثبت نمی‌شود.')],
+ [t('What happens after insertion?','پس از درج متن چه می‌شود؟'),t('TalkNib can use the clipboard to paste text. Restoration depends on the platform and whether the clipboard changed. The receiving app controls how it stores or syncs inserted text.','تاک‌نیب ممکن است متن را با کلیپ‌بورد درج کند. بازیابی محتوای قبلی به سیستم‌عامل و تغییرات کلیپ‌بورد بستگی دارد. برنامهٔ مقصد دربارهٔ ذخیره یا همگام‌سازی متن درج‌شده تصمیم می‌گیرد.')]
+]
+const faq=[
+ [t('Is TalkNib free?','آیا تاک‌نیب رایگان است؟'),t('Yes. TalkNib is open source under GPL-3.0-or-later. There is no subscription, account or per-minute charge.','بله. تاک‌نیب با مجوز متن‌باز GPL-3.0-or-later منتشر شده است. اشتراک، ثبت‌نام یا هزینهٔ دقیقه‌ای ندارد.')],
+ [t('Can I dictate Persian and English together?','می‌توانم فارسی و انگلیسی را با هم بگویم؟'),t('Install English + Persian in Models, select it and leave Language on Automatic. Try saying “فایل README رو باز کن” in a text field.','در Models بستهٔ English + Persian را نصب و انتخاب کنید و Language را روی Automatic بگذارید. در یک کادر متن بگویید «فایل README رو باز کن».')],
+ [t('Why is my microphone silent?','چرا میکروفون صدا نمی‌گیرد؟'),t('Check the input selected on the Dashboard, then check microphone permission in your system privacy settings. Reopen TalkNib after granting access.','میکروفون انتخاب‌شده در داشبورد و مجوز میکروفون در تنظیمات حریم خصوصی سیستم را بررسی کنید. بعد از دادن مجوز، تاک‌نیب را دوباره باز کنید.')],
+ [t('Why did my text stay in the dashboard?','چرا متن فقط در داشبورد مانده است؟'),t('Keep the original text field focused until dictation ends. On macOS, grant Accessibility to the installed copy. On Wayland, use manual copy. On X11, check that xdotool and xsel are installed.','تا پایان دیکته، تمرکز را روی همان کادر متن نگه دارید. در مک به نسخهٔ نصب‌شده دسترسی Accessibility بدهید. در Wayland متن را دستی کپی کنید و در X11 نصب بودن xdotool و xsel را بررسی کنید.')],
+ [t('Why does my shortcut do nothing?','چرا میان‌بر کار نمی‌کند؟'),t('Open Shortcuts and record a combination that another app does not use. On native Wayland use Start dictation on the dashboard instead.','در Shortcuts ترکیبی را ثبت کنید که برنامهٔ دیگری از آن استفاده نمی‌کند. در Wayland دکمهٔ شروع دیکته در داشبورد را بزنید.')],
+ [t('When should I use live typing?','چه زمانی از تایپ زنده استفاده کنم؟'),t('Live typing inserts confirmed words while you speak. Final typing waits until you stop and uses the whole recording for context. Try final typing for a sentence that needs more context.','در حالت زنده واژه‌های قطعی حین صحبت درج می‌شوند. در حالت نهایی، برنامه تا پایان دیکته صبر می‌کند و جمله را یک‌جا بررسی می‌کند. برای جمله‌هایی که به بافت کامل نیاز دارند، حالت نهایی را امتحان کنید.')]
+]
+---
+{page==='download' && <>
+<div class="release"><a href={gh+'/releases/tag/'+version}>{version} <ArrowUpRight size={16}/></a><a href={asset('txt').url}>SHA256SUMS.txt <Download size={16}/></a></div>
+{labels.map((label,i)=><section class="block" data-platform={['mac','win','linux'][i]}>
+<h2><bdi>{label}</bdi> <small hidden>{t('Suggested for this device','پیشنهاد برای این دستگاه')}</small></h2>
+<p>{notes[i]}</p>
+<div class="actions">{formats.slice(i*2,i*2+2).map((ext,j)=><a href={asset(ext).url} class:list={['btn',!j && 'primary']}><Download size={18}/><bdi>{ext.toUpperCase()} · {fmt.format(asset(ext).size/1048576)} MiB</bdi></a>)}</div></section>)}
+<p>{t('These installers are unsigned. Verify the checksum against the file above before installation.','نصب‌کننده‌ها امضای رسمی ندارند. قبل از نصب، چک‌سام را با فایل بالا مقایسه کنید.')}</p>
+<a class="more" href={url(fa,'start')}>{t('Installation guide','راهنمای نصب')} <ArrowUpRight size={19}/></a></>}
+{page==='start' && <ol>{setup.map(([h,d,path,label],i)=><li class="block"><h2><b>{(i+1).toLocaleString(fa?'fa':'en')}</b>{h}</h2><p>{d}</p>{path&&<a href={url(fa,path)}>{label}<ArrowUpRight size={16}/></a>}</li>)}</ol>}
+{page==='languages' && <>
+<p>{t('The catalog contains '+packs.length+' packs. Sizes are compressed downloads. The shared voice detector downloads once, adding about 1.9 MiB.','فهرست شامل '+packs.length.toLocaleString('fa')+' بسته است. حجم‌ها مربوط به دانلود فشرده‌اند. مدل مشترک تشخیص صدا فقط یک بار با حجم حدود ۱٫۹ مگابایت دریافت می‌شود.')}</p>
+<label class="filter"><Search size={20}/><input type="search" name="language" id="search" autocomplete="off" spellcheck="false" placeholder={t('Search English, Persian, fa…','جست‌وجوی فارسی، انگلیسی، fa…')} aria-label={t('Search language packs','جست‌وجوی بسته‌های زبان')}/></label>
+<p id="results" aria-live="polite" data-none={t('No matching pack. Try a language code such as en.','بسته‌ای پیدا نشد. کد زبان مثل fa را امتحان کنید.')}></p>
+<ul class="packs">{packs.map(m=><li data-terms={[m.en,m.fa,m.codes,m.id].join(' ')}><div>{fa?m.fa:m.en}<small dir="ltr">{m.id}</small></div><bdi>{fmt.format(m.size)} MiB</bdi></li>)}</ul>
+<a class="more" href={gh+'/blob/'+version+'/resources/model-manifest/manifest.json'}>{t('Model catalog on GitHub','فهرست مدل‌ها در گیت‌هاب')}<ArrowUpRight size={18}/></a></>}
+{page==='privacy' && <>{privacy.map(([h,d])=><section class="block"><h2>{h}</h2><p>{d}</p></section>)}<a class="more" href={gh+'/blob/'+version+'/docs/privacy.md'}>{t('Read the privacy documentation','مستندات حریم خصوصی')}<ArrowUpRight size={18}/></a></>}
+{page==='faq' && <>{faq.map(([q,a],i)=><details open={i===0}><summary>{q}<ChevronDown size={20}/></summary><p>{a}</p></details>)}<a class="more" href={gh+'/issues'}>{t('Ask on GitHub','پرسش در گیت‌هاب')}<ArrowUpRight size={18}/></a></>}

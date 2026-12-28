@@ -1,0 +1,41 @@
+{
+  "repo": "alifirozjaei/TalkNib",
+  "version": "v0.1.1",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 559,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/SHA256SUMS.txt"
+    },
+    {
+      "name": "talknib-0.1.1-1.x86_64.rpm",
+      "size": 3710425,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/talknib-0.1.1-1.x86_64.rpm"
+    },
+    {
+      "name": "TalkNib_0.1.1_aarch64.app.zip",
+      "size": 3517956,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/TalkNib_0.1.1_aarch64.app.zip"
+    },
+    {
+      "name": "TalkNib_0.1.1_aarch64.dmg",
+      "size": 3935965,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/TalkNib_0.1.1_aarch64.dmg"
+    },
+    {
+      "name": "talknib_0.1.1_amd64.deb",
+      "size": 2912924,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/talknib_0.1.1_amd64.deb"
+    },
+    {
+      "name": "TalkNib_0.1.1_x64-setup.exe",
+      "size": 2541150,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/TalkNib_0.1.1_x64-setup.exe"
+    },
+    {
+      "name": "TalkNib_0.1.1_x64_en-US.msi",
+      "size": 3588096,
+      "url": "https://github.com/alifirozjaei/TalkNib/releases/download/v0.1.1/TalkNib_0.1.1_x64_en-US.msi"
+    }
+  ]
+}

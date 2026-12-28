@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://talknib.github.io/sitemap.xml

@@ -1,0 +1,113 @@
+const menu=document.querySelector<HTMLButtonElement>('#menu')!
+const nav=document.querySelector('nav')!
+function toggle(open:boolean){
+ menu.setAttribute('aria-expanded',String(open))
+ nav.classList.toggle('open',open)
+ if(open) nav.querySelector('a')?.focus()
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){toggle(false);menu.focus()}
+})
+document.addEventListener('click',e=>{
+ if(e.target instanceof Node && !menu.contains(e.target)) toggle(false)
+})
+const search=document.querySelector<HTMLInputElement>('#search')
+if(search){
+ const rows=document.querySelectorAll<HTMLElement>('.packs li')
+ const normalize=(s:string)=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim()
+ const filter=()=>{
+  const q=normalize(search.value)
+  let found=0
+  rows.forEach(row=>{
+   row.hidden=!normalize(row.dataset.terms!).includes(q)
+   if(!row.hidden) found++
+  })
+  const msg=document.getElementById('results')!
+  msg.textContent=found ? '' : msg.dataset.none!
+ }
+ search.oninput=filter
+ filter()
+}
+const os=navigator.platform.toLowerCase()
+const platform=os.startsWith('mac') && navigator.maxTouchPoints<2 ? 'mac' : os.startsWith('win')?'win':os.includes('linux')&&!/Android/.test(navigator.userAgent)?'linux':''
+const suggestion=document.querySelector<HTMLElement>('[data-platform="'+platform+'"] small')
+if(suggestion) suggestion.hidden=false
+const dialog=document.querySelector('dialog')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+if(dialog){
+ const output=document.getElementById('output')!
+ let timer=0
+ function replay(){
+  clearInterval(timer)
+  const phrase=output.dataset.example!
+  output.textContent=''
+  if(reduce.matches){output.textContent=phrase;return}
+  let i=0
+  timer=window.setInterval(()=>{
+   output.textContent=phrase.slice(0,++i)
+   if(i>=phrase.length) clearInterval(timer)
+  },86)
+ }
+ document.getElementById('watch')!.onclick=()=>{dialog.showModal();replay()}
+ document.getElementById('close')!.onclick=()=>dialog.close()
+ document.getElementById('again')!.onclick=replay
+ dialog.onclose=()=>clearInterval(timer)
+ dialog.onclick=e=>{if(e.target===dialog) {
+   const b=dialog.getBoundingClientRect()
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ }}
+}
+const canvas=document.querySelector<HTMLCanvasElement>('#wave')
+if(canvas) {
+ const ctx=canvas.getContext('2d')!
+ let visible=true, frame=0, last=-100
+ function draw(ms:number){
+  if(!visible)return
+  if(!reduce.matches)frame=requestAnimationFrame(draw)
+  if(ms-last<50 && ms>0)return
+  last=ms
+  const w=canvas!.clientWidth,h=canvas!.clientHeight
+  const scale=Math.min(2,window.devicePixelRatio)
+  if(canvas!.width!==Math.round(w*scale)||canvas!.height!==Math.round(h*scale)){
+    canvas!.width=Math.round(w*scale);canvas!.height=Math.round(h*scale)
+    ctx.setTransform(scale,0,0,scale,0,0)
+  }
+  ctx.clearRect(0,0,w,h)
+  const time=ms*.00055
+  for(let side=0;side<2;side++){
+   ctx.save()
+   if(side){ctx.translate(w,0);ctx.scale(-1,1)}
+   const length=w*.49
+   const gradient=ctx.createLinearGradient(0,0,length,0)
+   gradient.addColorStop(0,'#1fd8b9')
+   gradient.addColorStop(.31,'#70ffe2')
+   gradient.addColorStop(.65,'#17bba5')
+   gradient.addColorStop(1,'transparent')
+   ctx.strokeStyle=gradient
+   for(let line=0;line<53;line++){
+    const f=line/52
+    ctx.beginPath()
+    for(let x=0;x<=length;x+=4){
+     const u=x/length
+     const phase=u*8+time*.7+side*2.7
+     const amp=h*(.24+.05*Math.sin(time+side))*Math.pow(1-u,1.28)
+     const y=h*(.5+.09*u)+amp*(Math.sin(phase+f*2.7)+.42*Math.cos(phase*1.6-f*3.1+time)+.24*Math.sin(phase*2.1+f+side))
+     if(x===0)ctx.moveTo(x,y)
+     else ctx.lineTo(x,y)
+    }
+    ctx.lineWidth=line%13===0?1.35:.72
+    ctx.globalAlpha=.16+.5*Math.pow(Math.sin(f*10+time)*.5+.5,4)
+    ctx.stroke()
+   }
+   ctx.restore()
+  }
+ }
+ function update(){
+  cancelAnimationFrame(frame)
+  draw(reduce.matches?0:performance.now())
+ }
+ new ResizeObserver(update).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
+ reduce.addEventListener('change',update)
+}

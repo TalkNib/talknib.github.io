@@ -1,0 +1,485 @@
+[
+  {
+    "id": "tinyasr-am",
+    "languages": [
+      "am"
+    ],
+    "language_variants": [
+      "am"
+    ],
+    "download_size": 36730123
+  },
+  {
+    "id": "tinyasr-ar",
+    "languages": [
+      "ar"
+    ],
+    "language_variants": [
+      "ar",
+      "ar-EG",
+      "ar-Levantine",
+      "ar-Gulf",
+      "ar-IQ",
+      "ar-MA",
+      "ar-DZ",
+      "ar-TN",
+      "ar-LY",
+      "ar-SD",
+      "ar-YE",
+      "ar-MR"
+    ],
+    "download_size": 31288180
+  },
+  {
+    "id": "tinyasr-be",
+    "languages": [
+      "be"
+    ],
+    "language_variants": [
+      "be"
+    ],
+    "download_size": 36771925
+  },
+  {
+    "id": "tinyasr-bg-sr-hr-bs-sl-mk",
+    "languages": [
+      "bg",
+      "sr",
+      "hr",
+      "bs",
+      "sl",
+      "mk"
+    ],
+    "language_variants": [
+      "bg",
+      "sr",
+      "sr_latn",
+      "hr",
+      "bs",
+      "sl",
+      "mk"
+    ],
+    "download_size": 36792910
+  },
+  {
+    "id": "tinyasr-bn",
+    "languages": [
+      "bn"
+    ],
+    "language_variants": [
+      "bn"
+    ],
+    "download_size": 35834382
+  },
+  {
+    "id": "tinyasr-el",
+    "languages": [
+      "el"
+    ],
+    "language_variants": [
+      "el"
+    ],
+    "download_size": 35845004
+  },
+  {
+    "id": "tinyasr-en-es-it-pt",
+    "languages": [
+      "en",
+      "es",
+      "it",
+      "pt"
+    ],
+    "language_variants": [
+      "en",
+      "es",
+      "it",
+      "pt"
+    ],
+    "download_size": 32201841
+  },
+  {
+    "id": "tinyasr-en-fa",
+    "languages": [
+      "en",
+      "fa"
+    ],
+    "language_variants": [
+      "en",
+      "fa"
+    ],
+    "download_size": 30111631
+  },
+  {
+    "id": "tinyasr-en-km",
+    "languages": [
+      "en",
+      "km"
+    ],
+    "language_variants": [
+      "en",
+      "km"
+    ],
+    "download_size": 30127841
+  },
+  {
+    "id": "tinyasr-en-ru-uk",
+    "languages": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "language_variants": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "download_size": 33400935
+  },
+  {
+    "id": "tinyasr-fa",
+    "languages": [
+      "fa"
+    ],
+    "language_variants": [
+      "fa"
+    ],
+    "download_size": 35815690
+  },
+  {
+    "id": "tinyasr-fr-de",
+    "languages": [
+      "fr",
+      "de"
+    ],
+    "language_variants": [
+      "fr",
+      "de"
+    ],
+    "download_size": 32274593
+  },
+  {
+    "id": "tinyasr-gu-bn-pa-si-or-as",
+    "languages": [
+      "gu",
+      "bn",
+      "pa",
+      "si",
+      "or",
+      "as"
+    ],
+    "language_variants": [
+      "gu",
+      "bn",
+      "pa",
+      "si",
+      "or",
+      "as"
+    ],
+    "download_size": 38290793
+  },
+  {
+    "id": "tinyasr-he",
+    "languages": [
+      "he"
+    ],
+    "language_variants": [
+      "he"
+    ],
+    "download_size": 37799563
+  },
+  {
+    "id": "tinyasr-hi-mr-ur",
+    "languages": [
+      "hi",
+      "mr",
+      "ur"
+    ],
+    "language_variants": [
+      "hi",
+      "hi-Deva",
+      "mr",
+      "mr-Deva",
+      "ur"
+    ],
+    "download_size": 31845582
+  },
+  {
+    "id": "tinyasr-hu-fi-et",
+    "languages": [
+      "hu",
+      "fi",
+      "et"
+    ],
+    "language_variants": [
+      "hu",
+      "fi",
+      "et"
+    ],
+    "download_size": 37774766
+  },
+  {
+    "id": "tinyasr-id-ms",
+    "languages": [
+      "id",
+      "ms"
+    ],
+    "language_variants": [
+      "id",
+      "ms"
+    ],
+    "download_size": 31307736
+  },
+  {
+    "id": "tinyasr-ja",
+    "languages": [
+      "ja"
+    ],
+    "language_variants": [
+      "ja",
+      "ja-Hira",
+      "ja-Kana"
+    ],
+    "download_size": 38764152
+  },
+  {
+    "id": "tinyasr-ka-hy",
+    "languages": [
+      "ka",
+      "hy"
+    ],
+    "language_variants": [
+      "ka",
+      "hy"
+    ],
+    "download_size": 36813389
+  },
+  {
+    "id": "tinyasr-kk-ky",
+    "languages": [
+      "kk",
+      "ky"
+    ],
+    "language_variants": [
+      "kk",
+      "ky"
+    ],
+    "download_size": 37766858
+  },
+  {
+    "id": "tinyasr-ko",
+    "languages": [
+      "ko"
+    ],
+    "language_variants": [
+      "ko"
+    ],
+    "download_size": 37771646
+  },
+  {
+    "id": "tinyasr-ku",
+    "languages": [
+      "ku"
+    ],
+    "language_variants": [
+      "ku-Kurmanji",
+      "ku-Sorani"
+    ],
+    "download_size": 36787158
+  },
+  {
+    "id": "tinyasr-lt-lv",
+    "languages": [
+      "lt",
+      "lv"
+    ],
+    "language_variants": [
+      "lt",
+      "lv"
+    ],
+    "download_size": 36807639
+  },
+  {
+    "id": "tinyasr-mn",
+    "languages": [
+      "mn"
+    ],
+    "language_variants": [
+      "mn"
+    ],
+    "download_size": 36715471
+  },
+  {
+    "id": "tinyasr-my",
+    "languages": [
+      "my"
+    ],
+    "language_variants": [
+      "my"
+    ],
+    "download_size": 35838550
+  },
+  {
+    "id": "tinyasr-nl-sv-no-da-is-af",
+    "languages": [
+      "nl",
+      "sv",
+      "no",
+      "da",
+      "is",
+      "af"
+    ],
+    "language_variants": [
+      "nl",
+      "sv",
+      "no-Bokmål",
+      "no-Nynorsk",
+      "da",
+      "is",
+      "af"
+    ],
+    "download_size": 38278216
+  },
+  {
+    "id": "tinyasr-pl-cs-sk",
+    "languages": [
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "language_variants": [
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "download_size": 31813763
+  },
+  {
+    "id": "tinyasr-ro-sq",
+    "languages": [
+      "ro",
+      "sq"
+    ],
+    "language_variants": [
+      "ro",
+      "sq"
+    ],
+    "download_size": 36809390
+  },
+  {
+    "id": "tinyasr-ta-te-kn-ml",
+    "languages": [
+      "ta",
+      "te",
+      "kn",
+      "ml"
+    ],
+    "language_variants": [
+      "ta",
+      "te",
+      "kn",
+      "ml"
+    ],
+    "download_size": 38749394
+  },
+  {
+    "id": "tinyasr-tg",
+    "languages": [
+      "tg"
+    ],
+    "language_variants": [
+      "tg"
+    ],
+    "download_size": 36742394
+  },
+  {
+    "id": "tinyasr-th-lo",
+    "languages": [
+      "th",
+      "lo"
+    ],
+    "language_variants": [
+      "th",
+      "lo"
+    ],
+    "download_size": 36804870
+  },
+  {
+    "id": "tinyasr-tk",
+    "languages": [
+      "tk"
+    ],
+    "language_variants": [
+      "tk"
+    ],
+    "download_size": 36778359
+  },
+  {
+    "id": "tinyasr-tr-az",
+    "languages": [
+      "tr",
+      "az"
+    ],
+    "language_variants": [
+      "tr",
+      "az"
+    ],
+    "download_size": 31313496
+  },
+  {
+    "id": "tinyasr-tt-ba",
+    "languages": [
+      "tt",
+      "ba"
+    ],
+    "language_variants": [
+      "tt",
+      "ba"
+    ],
+    "download_size": 37754681
+  },
+  {
+    "id": "tinyasr-uz",
+    "languages": [
+      "en",
+      "uz"
+    ],
+    "language_variants": [
+      "en",
+      "uz-Latn",
+      "uz-Latin-Russian",
+      "uz-Cyrl"
+    ],
+    "download_size": 34192838
+  },
+  {
+    "id": "tinyasr-vi",
+    "languages": [
+      "vi"
+    ],
+    "language_variants": [
+      "vi"
+    ],
+    "download_size": 36794068
+  },
+  {
+    "id": "tinyasr-yue",
+    "languages": [
+      "yue"
+    ],
+    "language_variants": [
+      "yue"
+    ],
+    "download_size": 39728127
+  },
+  {
+    "id": "tinyasr-zh",
+    "languages": [
+      "zh"
+    ],
+    "language_variants": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "download_size": 37248428
+  }
+]
