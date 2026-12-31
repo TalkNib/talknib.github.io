@@ -1,3 +1,49 @@
+import {publishedRelease, supportsTranslation} from './releases.mjs'
+
+// Static HTML stays usable if GitHub is unreachable or rate-limits the lookup.
+async function refreshRelease(){
+ const main=document.querySelector('main')!
+ const {repo}=main.dataset
+ if(!repo) return
+ const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{
+  credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)
+ })
+ if(!response.ok) return
+ const latest=publishedRelease(await response.json(),repo)
+ const ready=supportsTranslation(latest.version)
+ const releaseUrl='https://github.com/'+repo+'/releases/tag/'+latest.version
+ for(const label of main.querySelectorAll('[data-version-label]')) label.textContent=latest.version
+ for(const anchor of main.querySelectorAll<HTMLAnchorElement>('a[data-release]')) anchor.href=releaseUrl
+ for(const item of main.querySelectorAll<HTMLElement>('[data-preview]')) item.hidden=ready
+ for(const item of main.querySelectorAll<HTMLElement>('[data-ready]')) item.hidden=!ready
+ const fmt=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:1})
+ for(const anchor of main.querySelectorAll<HTMLAnchorElement>('a[data-file]')){
+  const ext=anchor.dataset.file!
+  const file=latest.assets.find((item:{name:string})=>item.name.endsWith('.'+ext))
+  anchor.href=file?.url??releaseUrl
+  if(ext==='txt'){
+   const name=anchor.querySelector('span')
+   if(file && name) name.textContent=file.name
+   anchor.hidden=!file
+   continue
+  }
+  anchor.querySelector('[data-size]')!.textContent=file?' · '+fmt.format(file.size/1048576)+' MiB':''
+  anchor.querySelector<HTMLElement>('[data-fallback]')!.hidden=!!file
+ }
+ main.dataset.version=latest.version
+ const schema=document.querySelector('script[type="application/ld+json"]')
+ if(schema && schema.textContent){
+  const data=JSON.parse(schema.textContent)
+  if(data.softwareVersion){
+   data.softwareVersion=latest.version
+   data.releaseNotes=releaseUrl
+   schema.textContent=JSON.stringify(data)
+  }
+ }
+}
+
+refreshRelease().catch(()=>{ /* Keep the build-time release on network errors. */ })
+
 const menu=document.querySelector<HTMLButtonElement>('#menu')!
 const nav=document.querySelector('nav')!
 function toggle(open:boolean){

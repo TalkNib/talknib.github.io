@@ -1,3 +1,4 @@
+import {supportsTranslation, translationVersion} from './releases.mjs'
 import catalog from './models.json'
 import release from './release.json'
 export const {version,assets,repo}=release
@@ -10,9 +11,9 @@ export const packs=catalog.map(m=>{
   return {id:m.id,en:names('en'),fa:names('fa'),codes:m.languages.join(' '),size:m.download_size/1048576}
 }).sort((a,b)=>a.en.localeCompare(b.en))
 export const formats=['dmg','zip','exe','msi','deb','rpm']
-export const asset=(ext:string)=>assets.find(a=>a.name.endsWith('.'+ext))!
+export const asset=(ext:string)=>assets.find(a=>a.name.endsWith('.'+ext))
 export const count=new Set(catalog.flatMap(m=>m.language_variants)).size
 
-// Release metadata is refreshed by Pages independently of the feature preview.
-const [major,minor]=version.replace(/^v/,'').split('.').map(Number)
-export const preview=major===0 && minor<2
+export {translationVersion}
+export const preview=!supportsTranslation(version)
+export const releaseUrl='https://github.com/'+repo+'/releases/tag/'+version

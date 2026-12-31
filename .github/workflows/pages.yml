@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17,47 * * * *'
 permissions:
   contents: read
   pages: write
@@ -25,6 +25,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node --test
       - run: node scripts/sync.mjs
         env:
           GH_TOKEN: ${{ github.token }}
