@@ -42,16 +42,16 @@ const faq=[
  [t('When should I use live typing?','چه فرقی بین تایپ زنده و دیکته هست؟'),t('Live typing inserts confirmed words while you speak. Final typing waits until you stop and uses the whole recording for context. Try final typing for a sentence that needs more context.','در تایپ زنده، کلمه‌ها را همان موقع که حرف می‌زنید می‌بینید. در حالت دیکته برنامه تا پایان ضبط صبر می‌کند. اگر تشخیص یک کلمه به ادامهٔ جمله بستگی دارد، دیکته را امتحان کنید.')]
 ]
 ---
-{page!=='download' && <p class="notice" data-preview hidden={!preview}>
+{preview && page!=='download' && <p class="notice" data-preview>
  {t('Offline translation is planned for ','ترجمهٔ آفلاین در نسخهٔ ')}<bdi>{translationVersion}</bdi>{t('. The latest stable download is ',' اضافه می‌شود. آخرین نسخهٔ قابل دانلود ')}<a href={url(fa,'download')}><bdi data-version-label>{version}</bdi></a>{t('.',' است.')}
 </p>}
 {page==='download' && <>
 <div class="release"><a data-release href={releaseUrl}><bdi data-version-label>{version}</bdi> <ArrowUpRight size={16}/></a><a data-file="txt" hidden={!asset('txt')} href={asset('txt')?.url??releaseUrl}><span>{asset('txt')?.name??'SHA256SUMS.txt'}</span> <Download size={16}/></a></div>
 <section class="block">
- <div data-preview hidden={!preview}>
+ {preview && <div data-preview>
   <h2>{t('Does this version translate speech?','با این نسخه می‌توانم ترجمه کنم؟')}</h2>
   <p>{t('The current release, ','با نسخهٔ ')}<bdi data-version-label>{version}</bdi>{t(', supports offline dictation. Translation will be available from ', ' می‌توانید بدون اینترنت با صدا تایپ کنید. ترجمه در نسخهٔ ')}<bdi>{translationVersion}</bdi>{t('.',' اضافه می‌شود.')}</p>
- </div>
+ </div>}
  <div data-ready hidden={preview}>
   <h2>{t('Check for updates','از کجا بفهمم نسخهٔ جدیدی آمده؟')}</h2>
   <p>{t('Open About and select Check for updates. If an update is available, View release opens its download page.','در بخش About روی Check for updates بزنید. اگر نسخهٔ تازه‌ای منتشر شده باشد، با انتخاب View release به صفحهٔ دانلودش می‌روید.')}</p>
@@ -61,7 +61,7 @@ const faq=[
 <h2><bdi>{label}</bdi> <small hidden>{t('Suggested for this device','مناسب دستگاه شما')}</small></h2>
 <p>{notes[i]}</p>
 <div class="actions">{formats.slice(i*2,i*2+2).map((ext,j)=><a data-file={ext} href={asset(ext)?.url??releaseUrl} class:list={['btn',!j && 'primary']}><Download size={18}/><bdi>{ext.toUpperCase()}<span data-size>{asset(ext)?' · '+fmt.format(asset(ext)!.size/1048576)+' MiB':''}</span></bdi><span data-fallback hidden={!!asset(ext)}>{t('See release','صفحهٔ انتشار')}</span></a>)}</div></section>)}
-<p>{t('These installers are unsigned. Verify the checksum against the file above before installation.','فایل‌های نصب امضای دیجیتال ندارند. پیش از نصب، کد SHA-256 فایل را با کد همان فایل در گیت‌هاب مقایسه کنید.')}</p>
+<p>{t('The Mac app is ad-hoc signed and has not been notarized by Apple. The Windows and Linux installers are unsigned. Before installing, compare the SHA-256 checksum of your download with the entry in SHA256SUMS.txt.','نسخهٔ مک امضای محلی دارد و اپل آن را تأیید نکرده است. فایل‌های نصب ویندوز و لینوکس امضای دیجیتال ندارند. پیش از نصب، مقدار SHA-256 فایل دانلودشده را با مقدار همان فایل در SHA256SUMS.txt مقایسه کنید.')}</p>
 <a class="more" href={url(fa,'start')}>{t('Installation guide' ,'راهنمای نصب')} <ArrowUpRight size={19}/></a></>}
 {page==='start' && <ol>{setup.map(([h,d,path,label,id],i)=><li class="block" id={id}><h2><b>{(i+1).toLocaleString(fa?'fa':'en')}</b>{h}</h2><p>{d}</p>{path&&<a href={url(fa,path)}>{label}<ArrowUpRight size={16}/></a>}</li>)}</ol>}
 {page==='languages' && <>
