@@ -2,8 +2,8 @@
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/vazirmatn'
 import '../style.css'
-import {pages,url,version,repo,packs} from '../data'
-import {Globe,ArrowUpRight,Download,Play,Menu,X,Mic,ShieldCheck,Keyboard,AudioLines} from '@lucide/astro'
+import {preview,pages,url,version,repo} from '../data'
+import {Globe,ArrowUpRight,Download,Play,Menu,X,Mic,ShieldCheck,Keyboard,Languages,AudioLines} from '@lucide/astro'
 import {siGithub,siApple,siLinux} from 'simple-icons'
 import Content from '../Content.astro'
 export function getStaticPaths(){
@@ -16,14 +16,28 @@ const home=url(fa)
 const gh='https://github.com/'+repo
 const link=(p:string)=>url(fa,p)
 const absolute=(path:string)=>new URL(path,Astro.site).href
-const titles=fa?['تایپ صوتی آفلاین فارسی و انگلیسی','دانلود تاک‌نیب برای مک، ویندوز و لینوکس','راهنمای نصب و شروع تایپ صوتی','زبان‌ها و مدل‌های تشخیص گفتار','حریم خصوصی و پردازش محلی صدا','پرسش‌های متداول تایپ صوتی']:['Offline Voice Typing for Mac, Windows & Linux','Download TalkNib for macOS, Windows & Linux','Set up offline dictation','Languages and speech recognition models','Privacy and on-device speech recognition','Voice typing FAQ and troubleshooting']
+const titles=fa?['تایپ صوتی و ترجمهٔ آفلاین','دانلود تاک‌نیب برای مک، ویندوز و لینوکس','راهنمای نصب و شروع تایپ صوتی','مدل‌های گفتار و بسته‌های ترجمه','حریم خصوصی و پردازش محلی صدا','پرسش‌های متداول تایپ صوتی']:['Offline Dictation and Translation for Mac, Windows & Linux','Download TalkNib for macOS, Windows & Linux','Set up offline dictation','Speech models and translation packs','Privacy and on-device speech recognition','Voice typing FAQ and troubleshooting']
 const labels=fa?['خانه','دانلود','شروع سریع','زبان‌ها','حریم خصوصی','سؤالات متداول']:['Home','Download','Get started','Languages','Privacy','FAQ']
-const descriptions=fa?['با تاک‌نیب در هر برنامه‌ای با صدایتان فارسی و انگلیسی تایپ کنید. تشخیص گفتار روی کامپیوتر خودتان انجام می‌شود. بدون حساب کاربری و رایگان.','دانلود رایگان آخرین نسخهٔ تاک‌نیب برای مک با تراشهٔ اپل، ویندوز ۶۴ بیتی و لینوکس، همراه با فایل‌های تأیید صحت.','نصب برنامه، دریافت مدل فارسی و انگلیسی، تنظیم مجوزها و نوشتن اولین متن با میان‌بر صفحه‌کلید را یاد بگیرید.','در فهرست مدل‌های تاک‌نیب جست‌وجو کنید. زبان‌های هر بسته و حجم دانلود آن را قبل از نصب ببینید.','تاک‌نیب صدا را روی دستگاه پردازش می‌کند. دربارهٔ دانلود مدل، تاریخچه، گزارش‌ها و کلیپ‌بورد بخوانید.','پاسخ به پرسش‌های رایج دربارهٔ تایپ فارسی و انگلیسی، دسترسی‌ها، میان‌برها و درج متن در لینوکس.']:['TalkNib turns speech into text in your active app. Free, open-source dictation for macOS, Windows and Linux with local processing and no account.','Get the latest free TalkNib installers for Apple silicon, Windows x64 and Linux x86-64, with file sizes and checksums.','Install TalkNib, choose a speech model, grant microphone access and dictate your first sentence with a keyboard shortcut.','Search TalkNib voice typing models by language and compare download sizes, including bilingual English and Persian dictation.','How TalkNib processes voice locally, downloads speech models, handles your clipboard and stores optional session history.','Fix microphone access, dictation shortcuts and text insertion. Learn about bilingual speech recognition and Wayland support.']
+const descriptions=fa?[
+ 'با تاک‌نیب در هر برنامه‌ای با صدا تایپ کنید. در نسخهٔ ۰٫۲٫۰ می‌توانید به یک زبان صحبت کنید و ترجمه را به زبان دیگری بنویسید. پردازش روی دستگاه شما انجام می‌شود.',
+ 'آخرین نسخهٔ تاک‌نیب را برای مک با تراشهٔ اپل، ویندوز ۶۴ بیتی یا لینوکس دانلود کنید و حجم فایل و کد تأیید آن را ببینید.',
+ 'از نصب مدل گفتار تا انتخاب حالت تایپ، تنظیم زبان مبدأ و مقصد و نوشتن اولین جمله را قدم‌به‌قدم دنبال کنید.',
+ 'مدل گفتار را با نام زبان پیدا کنید و ببینید برای ترجمه در جهت دلخواهتان کدام فایل‌ها لازم‌اند.',
+ 'دربارهٔ پردازش محلی صدا و ترجمه، دانلود مدل‌ها، بررسی نسخهٔ جدید و تاریخچهٔ متن بخوانید.',
+ 'پاسخ به پرسش‌های رایج دربارهٔ ترجمهٔ آفلاین، تایپ زنده، دسترسی‌ها و میان‌برها.'
+]:[
+ 'Dictate offline in your active app on macOS, Windows and Linux. TalkNib 0.2.0 adds on-device translation between spoken and written languages.',
+ 'Download the latest TalkNib installers for Apple silicon, Windows x64 and Linux x86-64, with file sizes and checksums.',
+ 'Set up a speech model, choose an output mode and try offline translation with your first language pair.',
+ 'Search speech models by language, compare download sizes and learn which files you need for one-way translation.',
+ 'Learn how TalkNib handles audio, local translation, model downloads, update checks, clipboard access and session history.',
+ 'Find answers about offline translation, live typing, microphone permissions, shortcuts and text insertion.'
+]
 const idx=pages.indexOf(page)
 const title=titles[idx]+' | TalkNib'
 const canonical=absolute(link(page))
 const desc=descriptions[idx]
-const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name:'TalkNib',url:absolute(home),applicationCategory:'ProductivityApplication',operatingSystem:'macOS, Windows, Linux',softwareVersion:version,description:descriptions[0],image:absolute('/dashboard.png'),downloadUrl:absolute(link('download')),offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},sameAs:gh,license:gh+'/blob/main/LICENSE'}
+const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name:'TalkNib',url:absolute(home),applicationCategory:'ProductivityApplication',operatingSystem:'macOS, Windows, Linux',softwareVersion:version,description:descriptions[0],image:absolute('/dashboard.png?v=2'),downloadUrl:absolute(link('download')),offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},sameAs:gh,license:gh+'/blob/main/LICENSE'}
 ---
 <!doctype html>
 <html lang={lang} dir={fa?'rtl':'ltr'}>
@@ -34,7 +48,7 @@ const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name
 {['en','fa','x-default'].map(l=><link rel="alternate" hreflang={l} href={absolute(url(l==='fa',page))}/>)}
 <link rel="icon" type="image/png" href="/icon.png"/>
 <meta name="theme-color" content="#090e10"/>
-<meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><meta property="og:image" content={absolute('/dashboard.png')}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><meta property="og:image" content={absolute('/dashboard.png?v=2')}/>
 <meta property="og:locale" content={fa?'fa_IR':'en_US'}/><meta name="twitter:card" content="summary_large_image"/>
 {!page && <script type="application/ld+json" set:html={JSON.stringify(schema)}/>}
 </head>
@@ -54,12 +68,13 @@ const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name
 <canvas aria-hidden="true" id="wave"></canvas>
 <div class="lead">
 <a class="badge" href={gh+'/releases/tag/'+version}><i></i><bdi>{version}</bdi><span>{t('What’s new','تغییرات نسخه')}</span><ArrowUpRight size={14}/></a>
-<h1>{t('Speak anywhere.','هر جا حرف بزنید.')}<br/><em>{t('Type everywhere.','همان‌جا تایپ کنید.')}</em></h1>
-<p>{t('TalkNib turns your voice into text in any app.','با تاک‌نیب در هر برنامه‌ای با صدا تایپ کنید.')}<br/>{t('Free, open source, and entirely on your device.','رایگان، متن‌باز و کاملاً روی دستگاه شما.')}</p>
+<h1>{t('Dictate or translate.','شما بگویید.')}<br/><em>{t('Even offline.','تاک‌نیب بنویسد.')}</em></h1>
+<p>{t('Speak in one language and write in another.','به یک زبان بگویید، به زبان دیگری بنویسید.')}<br/>{t('Free and open source. Your voice stays on your device.','رایگان و متن‌باز، با پردازش آفلاین روی دستگاه شما.')}</p>
 <div class="actions">
 <a href={link('download')} class="btn primary"><Download size={20}/>{t('Download TalkNib','دانلود تاک‌نیب')}</a>
-<button class="btn" id="watch"><Play fill="currentColor" size={16}/>{t('Watch demo','مشاهدهٔ دمو')}</button>
+<button class="btn" id="watch" aria-haspopup="dialog"><Play fill="currentColor" size={16}/>{t('Try the demo','مشاهدهٔ دمو')}</button>
 </div>
+{preview && <a class="upcoming" href={link('start')+'#translation'}>{t('Offline translation is coming in v0.2.0','ترجمهٔ آفلاین در نسخهٔ ۰٫۲٫۰ می‌آید')}<ArrowUpRight size={15}/></a>}
 <div class="os" dir="ltr">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siApple.path}/></svg>macOS
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4 10.5 2.7V11H1zm11-1.6L23 1v10H12zM1 12.5h9.5V21L1 19.7zm11 0h11V23l-11-1.7z"/></svg>Windows
@@ -68,17 +83,40 @@ const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name
 </div>
 <div class="preview" dir="ltr">
 <div class="meter" aria-hidden="true"><span><Mic size={18}/></span>{Array.from({length:39},(_,i)=><i style={'--h:'+Math.round(4+Math.pow(Math.sin(i*1.7),2)*25*Math.sin(i/39*Math.PI))+'px;--delay:-'+i*119+'ms'}></i>)}<b>00:04</b></div>
-<img src="/dashboard.png" width="2424" height="1704" fetchpriority="high" alt={t('TalkNib dashboard on macOS with English and Persian selected','داشبورد تاک‌نیب در مک با مدل انگلیسی و فارسی')}/>
+<a class="full-view" href="/dashboard.png?v=2">
+<img src="/dashboard.png?v=2" width="2424" height="1704" fetchpriority="high" alt={t('Enlarge the TalkNib dashboard showing Dictate, Live typing and Translate with Persian to English configured and translation off','بزرگ‌نمایی داشبورد تاک‌نیب با سه حالت خروجی و جهت فارسی به انگلیسی، در حالت ترجمهٔ خاموش')}/>
+</a>
 </div>
 </section>
 <section class="wrap features">
-{[[ShieldCheck,'privacy',t('Your audio stays local','صدایتان روی دستگاه می‌ماند'),t('After the model download, you can disconnect and keep dictating.','بعد از دانلود مدل، حتی با اینترنت قطع هم می‌توانید دیکته کنید.')],[Keyboard,'start',t('One shortcut to type','تایپ با یک میان‌بر'),t('Put your cursor in an email or a document. Press the shortcut, speak, then press again.','نشانگر را در ایمیل یا سند بگذارید. میان‌بر را بزنید، صحبت کنید و دوباره همان کلیدها را بزنید.')],[Globe,'languages',t(packs.length+' language packs',packs.length.toLocaleString('fa')+' بستهٔ زبان'),t('Switch between Persian and English in one sentence with the bilingual pack.','با مدل دوزبانه در یک جمله از فارسی به انگلیسی بروید و برگردید.')]].map(([Icon,p,h,d])=><a href={link(p)}><Icon size={28}/><h2>{h}<ArrowUpRight size={19}/></h2><p>{d}</p></a>)}
+{[
+ [Keyboard,'start',t('Type as you speak','هم‌زمان با گفتار بنویسید'),t('Choose Live typing to see words appear as you speak, or Dictate to insert the full sentence when you stop.','با تایپ زنده، واژه‌ها هنگام صحبت ظاهر می‌شوند. در حالت دیکته، کل جمله پس از توقف یک‌جا نوشته می‌شود.')],
+ [Languages,'languages',t('Choose a language pair','زبان مبدأ و مقصد را انتخاب کنید'),t('Speak Spanish and write in German, or speak Persian and write in English. Download just the direction you use.','مثلاً اسپانیایی بگویید و آلمانی بنویسید، یا فارسی بگویید و انگلیسی بنویسید. فقط فایل‌های همان جهت را دانلود کنید.')],
+ [ShieldCheck,'privacy',t('Work offline','آفلاین کار کنید'),t('Once your models are installed, dictation and translation run locally. Your audio and text stay on your computer.','بعد از نصب مدل‌ها، تایپ و ترجمه روی کامپیوترتان انجام می‌شود. صدا و متن برای پردازش به سرور فرستاده نمی‌شوند.')]
+].map(([Icon,p,h,d])=><a href={link(p)}><Icon size={28}/><h2>{h}<ArrowUpRight size={19}/></h2><p>{d}</p></a>)}
 </section>
-<dialog aria-labelledby="demo-title"><div class="flex items-center justify-between"><h2 id="demo-title">{t('Dictation demo','نمایش تایپ صوتی')}</h2><button id="close" aria-label={t('Close','بستن')}><X/></button></div>
-<p>{t('A simulated example. Your microphone stays off.','این نمونه شبیه‌سازی شده است و میکروفون شما خاموش می‌ماند.')}</p>
-<div class="paper"><div class="flex items-center gap-2"><AudioLines/>{t('English + Persian','فارسی و انگلیسی')}</div><div id="output" dir="rtl" data-example="لطفاً فایل README رو توی GitHub باز کن."></div></div>
-<p lang="en" dir="ltr" class="translation">Please open the README file on GitHub.</p>
-<button class="btn primary" id="again"><Play size={16}/>{t('Replay','پخش دوباره')}</button></dialog>
+<dialog aria-labelledby="demo-title">
+<div class="flex items-center justify-between"><h2 id="demo-title">{t('Try the output modes','حالت‌های خروجی را امتحان کنید')}</h2><button id="close" aria-label={t('Close','بستن')}><X/></button></div>
+<p>{t('Compare the same recording in three modes. This simulation uses no microphone.','نتیجهٔ یک جمله را در سه حالت مقایسه کنید. این دمو از میکروفون استفاده نمی‌کند.')}</p>
+<fieldset class="modes">
+ <legend class="sr-only">{t('Output mode','حالت خروجی')}</legend>
+ {[
+  ['dictate',t('Dictate','دیکته'),t('The full sentence appears when you stop.','وقتی صحبت را تمام می‌کنید، جمله یک‌جا نوشته می‌شود.')],
+  ['live',t('Live typing','تایپ زنده'),t('Words appear as you speak.','واژه‌ها هم‌زمان با گفتار نوشته می‌شوند.')],
+  ['translate',t('Translate','ترجمه'),t('The translation appears when you stop.','وقتی صحبت را تمام می‌کنید، ترجمه نوشته می‌شود.')]
+ ].map(([id,label,hint])=><label><input class="sr-only" type="radio" name="mode" value={id} data-hint={hint} checked={id==='translate'}/><span>{label}</span></label>)}
+</fieldset>
+<p id="hint"></p>
+<div class="paper">
+ <div class="flex items-center gap-2"><AudioLines size={18}/>{t('Spoken in Persian','گفتار فارسی')}</div>
+ <p lang="fa" dir="rtl" id="spoken">جلسه را به فردا صبح موکول کنیم.</p>
+ <div id="result-label" data-original={t('Persian text','متن فارسی')} data-translated={t('English translation','ترجمهٔ انگلیسی')}></div>
+ <div id="output" aria-live="polite" aria-atomic="true" data-translation="Let’s move the meeting to tomorrow morning."></div>
+</div>
+<div class="demo-actions">
+ <button class="btn primary" id="again"><Play size={16}/>{t('Replay','پخش دوباره')}</button>
+ <a href={link('start')+'#translation'}>{t('Set up translation','راهنمای ترجمه')}<ArrowUpRight size={16}/></a>
+</div></dialog>
 </> : <section class="wrap inner"><h1>{titles[idx]}</h1><p class="intro">{desc}</p><Content fa={fa} page={page}/></section>}
 </main>
 <footer class="wrap"><a class="brand" href={home} dir="ltr" translate="no"><img src="/icon.png" width="32" height="32" alt=""/>TalkNib</a>

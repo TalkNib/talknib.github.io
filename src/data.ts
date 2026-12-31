@@ -12,3 +12,7 @@ export const packs=catalog.map(m=>{
 export const formats=['dmg','zip','exe','msi','deb','rpm']
 export const asset=(ext:string)=>assets.find(a=>a.name.endsWith('.'+ext))!
 export const count=new Set(catalog.flatMap(m=>m.language_variants)).size
+
+// Release metadata is refreshed by Pages independently of the feature preview.
+const [major,minor]=version.replace(/^v/,'').split('.').map(Number)
+export const preview=major===0 && minor<2

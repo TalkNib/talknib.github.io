@@ -37,22 +37,35 @@ const dialog=document.querySelector('dialog')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 if(dialog){
  const output=document.getElementById('output')!
+ const spoken=document.getElementById('spoken')!
+ const label=document.getElementById('result-label')!
+ const hint=document.getElementById('hint')!
  let timer=0
  function replay(){
-  clearInterval(timer)
-  const phrase=output.dataset.example!
+  clearTimeout(timer)
+  const mode=dialog!.querySelector<HTMLInputElement>('input[name="mode"]:checked')!
+  const translated=mode.value==='translate'
+  const result=translated ? output.dataset.translation! : spoken.textContent!
+  hint.textContent=mode.dataset.hint!
+  label.textContent=translated ? label.dataset.translated! : label.dataset.original!
+  output.dir=translated?'ltr':'rtl'
+  output.lang=translated?'en':'fa'
   output.textContent=''
-  if(reduce.matches){output.textContent=phrase;return}
-  let i=0
-  timer=window.setInterval(()=>{
-   output.textContent=phrase.slice(0,++i)
-   if(i>=phrase.length) clearInterval(timer)
-  },86)
+  if(reduce.matches){output.textContent=result;return}
+  const words=result.split(' ')
+  let shown=0
+  function next(){
+   shown=mode.value==='live' ? shown+1 : words.length
+   output.textContent=words.slice(0,shown).join(' ')
+   if(shown<words.length) timer=window.setTimeout(next,320)
+  }
+  timer=window.setTimeout(next,mode.value==='live'?120:860)
  }
+ dialog.addEventListener('change',replay)
  document.getElementById('watch')!.onclick=()=>{dialog.showModal();replay()}
  document.getElementById('close')!.onclick=()=>dialog.close()
  document.getElementById('again')!.onclick=replay
- dialog.onclose=()=>clearInterval(timer)
+ dialog.onclose=()=>clearTimeout(timer)
  dialog.onclick=e=>{if(e.target===dialog) {
    const b=dialog.getBoundingClientRect()
    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
